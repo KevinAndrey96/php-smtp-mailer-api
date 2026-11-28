@@ -7,7 +7,7 @@ RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --no-
 COPY src/ src/
 RUN composer dump-autoload --no-dev --classmap-authoritative
 
-FROM php:8.5-apache
+FROM php:8.6-apache
 RUN sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf \
     && sed -i -e 's/^ServerTokens .*/ServerTokens Prod/' -e 's/^ServerSignature .*/ServerSignature Off/' /etc/apache2/conf-available/security.conf \
     && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
